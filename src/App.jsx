@@ -1,25 +1,31 @@
-import React from 'react'
-import { fetchGIF, fetchPhotos, fetchVideos } from './api/mediaApi'
-import SearchBar from './components/SearchBar';
-import Tabs from './components/Tabs';
-import ResultGrid from './components/ResultGrid';
-import {Routes, Route} from 'react-router-dom'
-import HomePage from './pages/HomePage';
-import CollectionPage from './pages/CollectionPage';
-import NavBar from  './components/NavBar'
-import { ToastContainer, toast } from "react-toastify";
+import { useContext } from "react";
+import { Route, Routes } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+import NavBar from "./components/NavBar";
+import { ThemeDataContext } from "./context/ThemeContext";
+import CollectionPage from "./pages/CollectionPage";
+import HomePage from "./pages/HomePage";
 
 
 const App = () => {
+  const { theme } = useContext(ThemeDataContext);
+
   return (
-    <div className="h-full text-white w-full bg-gray-900">
-      <NavBar/>
+    <div
+      data-theme={theme}
+      className={`group min-h-screen w-full transition-colors ${
+        theme === "dark"
+          ? "bg-slate-950 text-white"
+          : "bg-slate-50 text-slate-900"
+      }`}
+    >
+      <NavBar />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/collection" element={<CollectionPage />} />
       </Routes>
 
-      <ToastContainer/>
+      <ToastContainer theme={theme} />
     </div>
   );
 }

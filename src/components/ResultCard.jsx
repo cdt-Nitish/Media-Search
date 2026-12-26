@@ -12,11 +12,11 @@ const ResultCard = ({item}) => {
      };
 
   return (
-    <div className="w-[18vw] relative h-80 bg-white rounded-xl overflow-hidden">
-      <a target="_blank" className="h-full" href={item.url}>
+    <article className="group relative h-72 overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-xl shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-white/20">
+      <a target="_blank" rel="noreferrer" className="block h-full" href={item.url}>
         {item.type == "photo" ? (
           <img
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             src={item.src}
             alt=""
           />
@@ -25,7 +25,7 @@ const ResultCard = ({item}) => {
         )}
         {item.type == "video" ? (
           <video
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover"
             autoPlay
             loop
             muted
@@ -36,7 +36,7 @@ const ResultCard = ({item}) => {
         )}
         {item.type == "gif" ? (
           <img
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             src={item.src}
             alt=""
           />
@@ -45,22 +45,21 @@ const ResultCard = ({item}) => {
         )}
       </a>
       <div
-        id="bottom"
-        className="flex justify-between gap-3 items-center w-full px-4 py-6 absolute bottom-0 text-white"
+        className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-slate-950 via-slate-950/90 to-transparent px-4 pb-4 pt-16 text-white"
       >
-        <h2 className="text-lg font-semibold capitalize h-14 overflow-hidden">
+        <h2 className="line-clamp-2 text-sm font-semibold leading-5">
           {item.title}
         </h2>
         <button
           onClick={() => {
             addToCollection(item);
           }}
-          className="bg-indigo-600 active:scale-90 text-white rounded px-3 py-1 cursor-pointer font-medium"
+          className="shrink-0 cursor-pointer rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-950 transition hover:bg-indigo-100 active:scale-95"
         >
           Save
         </button>
       </div>
-    </div>
+    </article>
   );
 }
 

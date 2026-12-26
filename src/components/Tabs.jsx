@@ -9,11 +9,11 @@ const Tabs = () => {
   const activeTab = useSelector((state) => state.search.activeTab);
 
   return (
-    <div className="flex gap-5 p-10">
+    <div className="mx-auto flex max-w-7xl gap-2 px-4 py-6 sm:px-6 lg:px-8">
       {tabs.map(function (elem, idx) {
         return (
           <button
-            className={`${activeTab == elem ? "bg-blue-700" : "bg-gray-500"} transition cursor-pointer active:scale-95 px-5 py-2 rounded uppercase`}
+            className={`${activeTab == elem ? "bg-indigo-500 text-white shadow-lg shadow-indigo-950/20" : "bg-slate-200 text-slate-600 hover:bg-slate-300 group-data-[theme=dark]:bg-white/[0.07] group-data-[theme=dark]:text-slate-300 group-data-[theme=dark]:hover:bg-white/10 group-data-[theme=dark]:hover:text-white"} cursor-pointer rounded-full px-5 py-2 text-sm font-semibold capitalize transition active:scale-95`}
             key={idx}
             onClick={() => {
               dispatch(setActiveTab(elem));

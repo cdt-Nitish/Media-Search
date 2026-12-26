@@ -17,7 +17,7 @@ const ResultGrid = () => {
   );
 
   const getData = async () => {
-    console.log(activeTab);
+    dispatch(setLoading(true));
     try {
       let data;
       if (activeTab === "photos") {
@@ -57,7 +57,6 @@ const ResultGrid = () => {
           url: item.embed_url,
         }));
       }
-      console.log(data);
       dispatch(setResults(data));
     } catch (err) {
       dispatch(setError(err.message));
@@ -71,18 +70,28 @@ const ResultGrid = () => {
     [query, activeTab],
   );
 
-  if (error) return <h1>Error</h1>;
-  if (loading) return <h1>Loading...</h1>;
+  if (error)
+    return (
+      <div className="mx-4 rounded-2xl border border-red-400/20 bg-red-400/10 px-6 py-10 text-center text-red-200 sm:mx-auto sm:max-w-2xl">
+        <p className="font-semibold">Could not load results</p>
+        <p className="mt-1 text-sm text-red-200/70">{error}</p>
+      </div>
+    );
+
+  if (loading)
+    return (
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:px-6 lg:px-8">
+        {[...Array(8)].map((_, index) => (
+          <div key={index} className="h-72 animate-pulse rounded-2xl bg-white/[0.07]" />
+        ))}
+      </div>
+    );
 
   return (
-    <div className="flex justify-center w-full flex-wrap gap-6 overflow-auto px-10">
-      {results.map((item, idx) => {
-        return (
-          <div key={idx}>
-            <ResultCard item={item} />
-          </div>
-        );
-      })}
+    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 pb-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8 xl:grid-cols-4">
+      {results.map((item) => (
+        <ResultCard key={item.id} item={item} />
+      ))}
     </div>
   );
 };
