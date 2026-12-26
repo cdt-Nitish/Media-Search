@@ -18,8 +18,8 @@ const ThemeButton = () => {
           : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100"
       }`}
     >
-      <span aria-hidden="true">{isDark ? "☾" : "☀"}</span>
-      <span>{isDark ? "Dark mode" : "Light mode"}</span>
+      <span className="rotate-100" aria-hidden="true">{isDark ? " 🌙 " : " ☀ "}</span>
+      <span>{isDark ? "" : ""}</span>
       <span
         aria-hidden="true"
         className={`relative h-5 w-9 rounded-full transition-colors ${

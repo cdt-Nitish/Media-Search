@@ -1,14 +1,29 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+const imageIdeas = [
+  "nature",
+  "landscape",
+  "city",
+  "animals",
+  "space",
+  "architecture",
+  "travel",
+  "people",
+  "technology",
+  "abstract art",
+];
+const indx = Math.floor(Math.random() * 10);
+
+
 const searchSlice = createSlice({
   name: "search",
   initialState: {
-    query: "random",
+    query: `${imageIdeas[indx]}`,
     activeTab: "photos",
     results: [],
     loading: false,
     error: null,
-    page:1,
+    page: 1,
   },
 
   reducers: {
@@ -34,12 +49,12 @@ const searchSlice = createSlice({
       state.error = action.payload;
       state.loading = false;
     },
-    clearResults(state){
-        state.results=[]
+    clearResults(state) {
+      state.results = [];
     },
-    setPage(state,action){
+    setPage(state, action) {
       state.page = action.payload;
-    }
+    },
   },
 });
 
