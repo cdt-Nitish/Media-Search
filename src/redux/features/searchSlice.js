@@ -8,15 +8,18 @@ const searchSlice = createSlice({
     results: [],
     loading: false,
     error: null,
+    page:1,
   },
 
   reducers: {
     setQuery(state, action) {
         state.query=action.payload;
+        state.page=1;
     },
     setActiveTab(state, action) {
         state.activeTab=action.payload;
-        state.loading=false
+        state.page=1;
+        state.loading=false;
     },
     setResults(state, action) {
           state.results = action.payload;
@@ -33,10 +36,15 @@ const searchSlice = createSlice({
     },
     clearResults(state){
         state.results=[]
+    },
+    setPage(state,action){
+      console.log(action.payload);
+      
+      state.page=action.payload;
     }
   },
 });
 
-export const {setResults,setQuery,setLoading,setActiveTab,setError,clearResults}= searchSlice.actions
+export const {setResults,setQuery,setLoading,setActiveTab,setError,clearResults,setPage}= searchSlice.actions
 
 export default searchSlice.reducer

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { fetchPhotos, fetchGIF, fetchVideos } from "../api/mediaApi";
 import {
   setActiveTab,
@@ -9,19 +9,22 @@ import {
 } from "../redux/features/searchSlice";
 import { useDispatch, useSelector } from "react-redux";
 import ResultCard from "./ResultCard";
+import Pagging from "./Pagging";
 
 const ResultGrid = () => {
   const dispatch = useDispatch();
-  const { query, activeTab, results, loading, error } = useSelector(
+  const { query, activeTab, results, loading, error ,page} = useSelector(
     (store) => store.search,
   );
+
+  const [hasMore,setHasMore]=useState(false);
 
   const getData = async () => {
     dispatch(setLoading(true));
     try {
       let data;
       if (activeTab === "photos") {
-        let response = await fetchPhotos(query);
+        let response = await fetchPhotos(query,page);
         data = response.results.map((item) => ({
           id: item.id,
           type: "photo",
@@ -30,10 +33,12 @@ const ResultGrid = () => {
           src: item.urls.full,
           url: item.links.html,
         }));
+        setHasMore(page < response.total_pages);
+
       }
 
       if (activeTab === "videos") {
-        let response = await fetchVideos(query);
+        let response = await fetchVideos(query,page);
 
         data = response.videos.map((item) => ({
           id: item.id,
@@ -43,10 +48,12 @@ const ResultGrid = () => {
           src: item.video_files?.[0]?.link,
           url: item.url,
         }));
+        setHasMore(Boolean(response.next_page));
+
       }
 
       if (activeTab === "gif") {
-        let response = await fetchGIF(query);
+        let response = await fetchGIF(query,page);
 
         data = response.data.map((item) => ({
           id: item.id,
@@ -56,6 +63,8 @@ const ResultGrid = () => {
           src: item.images.original.url,
           url: item.embed_url,
         }));
+        const { offset, count, total_count } = response.pagination;
+        setHasMore(offset + count < total_count);
       }
       dispatch(setResults(data));
     } catch (err) {
@@ -67,7 +76,7 @@ const ResultGrid = () => {
     function () {
       getData();
     },
-    [query, activeTab],
+    [query, activeTab,page,dispatch],
   );
 
   if (error)
@@ -88,11 +97,14 @@ const ResultGrid = () => {
     );
 
   return (
-    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 pb-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8 xl:grid-cols-4">
-      {results.map((item) => (
-        <ResultCard key={item.id} item={item} />
-      ))}
-    </div>
+    <>
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 pb-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8 xl:grid-cols-4">
+        {results.map((item) => (
+          <ResultCard key={item.id} item={item} />
+        ))}
+      </div>
+        <Pagging page={page} loading={loading} hasMore={hasMore} />
+    </>
   );
 };
 

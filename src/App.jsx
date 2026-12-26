@@ -5,6 +5,7 @@ import NavBar from "./components/NavBar";
 import { ThemeDataContext } from "./context/ThemeContext";
 import CollectionPage from "./pages/CollectionPage";
 import HomePage from "./pages/HomePage";
+import Pagging from "./components/Pagging";
 
 
 const App = () => {
@@ -24,7 +25,7 @@ const App = () => {
         <Route path="/" element={<HomePage />} />
         <Route path="/collection" element={<CollectionPage />} />
       </Routes>
-
+      {/* <Pagging/> */}
       <ToastContainer theme={theme} />
     </div>
   );
