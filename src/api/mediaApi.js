@@ -9,26 +9,21 @@ export async function fetchPhotos(query, page = 1, per_page = 20) {
     params: { query, page, per_page },
     headers: { Authorization: `Client-ID ${UNSPLASH_KEY}` },
   });
-  console.log(res);
-
   return res.data;
 }
 
-export async function fetchVideos(query, page=1, per_page = 15) {
+export async function fetchVideos(query, page = 1, per_page = 15) {
   const res = await axios.get("https://api.pexels.com/videos/search", {
-    params: { query, page,per_page },
+    params: { query, page, per_page },
     headers: { Authorization: PEXELS_KEY },
   });
-  console.log(res);
-
   return res.data;
 }
-export async function fetchGIF(query, page=1, limit = 20) {
-
-  const offset=(page-1)*limit;
+export async function fetchGIF(query, page = 1, limit = 20) {
+  const offset = (page - 1) * limit;
 
   const res = await axios.get("https://api.giphy.com/v1/gifs/search", {
-    params: { q: query, api_key: GIPHY_KEY, limit,offset },
+    params: { q: query, api_key: GIPHY_KEY, limit, offset },
   });
   return res.data;
 }
